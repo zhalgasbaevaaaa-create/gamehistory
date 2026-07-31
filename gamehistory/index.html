@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тарихи Фото Охота Квесті - Интерактивті Ойын</title>
+    <meta name="description" content="Тарихи Фото Охота - студенттерге арналған интерактивті квест ойыны. Тапсырмаларды шешіп, суретке түсіңіз!">
+    
+    <!-- CSS Стилдер -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="app-container">
+        
+        <!-- Басқару Панелі (Header) -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="app-title">
+                    <span>📷 Тарихи Фото Охота</span>
+                </div>
+
+                <div class="header-controls">
+                    <span class="timer-badge" id="timer-display">00:00</span>
+                    <button class="icon-btn" id="sound-toggle-btn" title="Дыбысты қосу/өшіру">
+                        🔊 Дыбыс: Қосулы
+                    </button>
+                    <button class="icon-btn" id="hint-btn" title="Көмек сөз алу">
+                        💡 Көмек
+                    </button>
+                    <button class="icon-btn" id="restart-btn" title="Басынан бастау">
+                        🔄 Қайталау
+                    </button>
+                </div>
+            </div>
+
+            <!-- Прогресс индикаторы -->
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span id="progress-text">Тапсырма: 0 / 6</span>
+                    <span>Балл: 100%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-bar"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Сурет салу панелі (Тек суреті бар тапсырмаларда көрінеді) -->
+        <div class="drawing-toolbar" id="drawing-toolbar" style="display: none;">
+            <div class="tool-group">
+                <span style="font-weight: bold; font-size: 0.85rem;">🎨 Сурет салу құралы:</span>
+                <button class="tool-btn active" id="tool-pencil">✏️ Қарындаш</button>
+                <button class="tool-btn" id="tool-eraser">🧹 Өшіргіш</button>
+            </div>
+
+            <div class="tool-group">
+                <label for="tool-color" style="font-size: 0.85rem;">Түс:</label>
+                <input type="color" id="tool-color" class="color-picker" value="#ef4444">
+
+                <label for="tool-size" style="font-size: 0.85rem;">Қалыңдық:</label>
+                <select id="tool-size" class="tool-btn" style="padding: 4px 8px;">
+                    <option value="2">Жіңішке (2px)</option>
+                    <option value="4" selected>Орташа (4px)</option>
+                    <option value="8">Қалың (8px)</option>
+                </select>
+
+                <button class="tool-btn" id="tool-clear">🗑️ Тазалау</button>
+            </div>
+        </div>
+
+        <!-- Негізгі Тапсырма Картасы -->
+        <main class="task-card" id="task-card">
+            <!-- Бұл жерге app.js арқылы тапсырмалар динамикалы түрде жүктеледі -->
+        </main>
+
+    </div>
+
+    <!-- Модальді Көмек Терезесі -->
+    <div class="modal-overlay" id="hint-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span>💡 Тапсырма бойынша көмек</span>
+                <button class="modal-close" id="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-hint-text">
+                Бұл тапсырмада сізге логикалық ойлау керек.
+            </div>
+        </div>
+    </div>
+
+    <!-- Басты JavaScript скрипті -->
+    <script src="js/app.js"></script>
+</body>
+</html>
